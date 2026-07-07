@@ -1,0 +1,1041 @@
+<title>The Short-Term Options Field Manual</title>
+
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10);
+  --accent:#2a78d6; --accent-text:#1c5cab;
+  --cmp:#eb6834;
+  --good:#0ca30c; --good-text:#006300; --bad:#d03b3b; --bad-text:#d03b3b;
+  --ord1:#86b6ef; --ord2:#3987e5; --ord3:#1c5cab; --ord4:#0d366b;
+  --tt-bg:#fcfcfb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-text:#6da7ec;
+    --cmp:#d95926;
+    --good:#0ca30c; --good-text:#0ca30c; --bad:#d03b3b; --bad-text:#e66767;
+    --ord1:#184f95; --ord2:#2a78d6; --ord3:#6da7ec; --ord4:#b7d3f6;
+    --tt-bg:#232322;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-text:#6da7ec;
+  --cmp:#d95926;
+  --good:#0ca30c; --good-text:#0ca30c; --bad:#d03b3b; --bad-text:#e66767;
+  --ord1:#184f95; --ord2:#2a78d6; --ord3:#6da7ec; --ord4:#b7d3f6;
+  --tt-bg:#232322;
+}
+:root[data-theme="light"]{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10);
+  --accent:#2a78d6; --accent-text:#1c5cab;
+  --cmp:#eb6834;
+  --good:#0ca30c; --good-text:#006300; --bad:#d03b3b; --bad-text:#d03b3b;
+  --ord1:#86b6ef; --ord2:#3987e5; --ord3:#1c5cab; --ord4:#0d366b;
+  --tt-bg:#fcfcfb;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 96px}
+.prose{max-width:66ch}
+.prose p{margin:0 0 1em}
+h1,h2,h3{text-wrap:balance;font-weight:600;line-height:1.15}
+a{color:var(--accent-text)}
+strong{font-weight:650}
+em{font-style:italic}
+.num{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+header{padding:64px 0 8px}
+.eyebrow{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);
+  margin:0 0 14px;
+}
+h1{font-size:clamp(38px,6vw,58px);margin:0 0 14px;letter-spacing:-.01em}
+.deck{font-size:clamp(18px,2.4vw,21px);color:var(--ink2);max-width:56ch;margin:0 0 8px}
+.toc{
+  display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;padding:0;list-style:none;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;
+}
+.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:1px}
+.toc a:hover{color:var(--accent-text);border-color:var(--accent-text)}
+.toc .n{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-right:5px;font-size:12px}
+
+/* ---------- chapters ---------- */
+section{margin-top:84px}
+.ch-head{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--axis);padding-top:22px;margin-bottom:18px}
+.ch-index{
+  font-size:clamp(40px,5vw,54px);font-weight:600;color:var(--accent);
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+.ch-title h2{font-size:clamp(25px,3.4vw,32px);margin:0}
+.ch-title .kicker{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;
+}
+
+/* ---------- instrument panels ---------- */
+.instrument{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:18px 20px 20px;margin:26px 0;
+}
+.inst-label{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.inst-label b{color:var(--accent-text);font-weight:600}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:14px 26px;margin:4px 0 14px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.ctl{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1 1 150px;max-width:230px}
+.ctl label{font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.ctl label output{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--ink);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px;margin:0;background:transparent}
+input[type=range]:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.seg button{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--border);
+  background:transparent;color:var(--ink2);cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0d0d0d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0d0d0d}}
+.seg button:hover{border-color:var(--accent-text);color:var(--accent-text)}
+.seg button[aria-pressed="true"]:hover{color:#fff}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0}
+.tile{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--page)}
+.tile .l{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.tile .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile .s{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.tile .v.up{color:var(--good-text)} .tile .v.down{color:var(--bad-text)}
+
+/* charts */
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;width:100%;height:auto}
+.chart svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart svg text.dl{font-size:11.5px;font-weight:600}
+.chart svg text.ann{font-size:11px;fill:var(--ink2)}
+.chart-cap{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;color:var(--muted);margin:8px 2px 0;max-width:75ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;color:var(--ink2);margin:10px 2px 0}
+.legend .sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tt{
+  position:absolute;pointer-events:none;z-index:3;display:none;
+  background:var(--tt-bg);border:1px solid var(--border);border-radius:7px;
+  box-shadow:0 4px 14px rgba(0,0,0,.13);padding:8px 10px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:12px;color:var(--ink2);min-width:130px;
+}
+.tt .t{color:var(--muted);font-size:11px;margin-bottom:4px}
+.tt .r{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:2px}
+.tt .r b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tt .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* try-this */
+.try{
+  border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin:16px 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:var(--ink2);
+}
+.try .chip{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.12em;
+  color:var(--accent-text);margin-right:8px;font-weight:600;
+}
+
+/* tables */
+.dtable{width:100%;border-collapse:collapse;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;margin:8px 0}
+.dtable th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;text-align:right;padding:7px 10px;border-bottom:1px solid var(--axis)}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable td{padding:7px 10px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.dtable td:first-child{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2)}
+.dtable .up{color:var(--good-text)} .dtable .down{color:var(--bad-text)}
+.tscroll{overflow-x:auto}
+details{margin:10px 0}
+summary{cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;color:var(--accent-text)}
+
+/* greek defs + rulebook */
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.def{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.def .g{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--accent-text);font-size:14px}
+.def p{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;color:var(--ink2);margin:6px 0 0;line-height:1.5}
+.rules{list-style:none;margin:22px 0;padding:0;counter-reset:rule}
+.rules li{
+  counter-increment:rule;display:grid;grid-template-columns:44px 1fr;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--grid);
+}
+.rules li::before{
+  content:counter(rule,decimal-leading-zero);
+  font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-size:19px;padding-top:2px;
+}
+.rules b{display:block;margin-bottom:2px}
+.rules span{color:var(--ink2);font-size:15.5px}
+.mech{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:22px 0}
+.mech .def p{margin-top:4px}
+.footer{
+  margin-top:80px;border-top:1px solid var(--axis);padding-top:20px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;color:var(--muted);max-width:75ch;
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-draw{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.6s ease-out .2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header>
+  <p class="eyebrow">A field manual · six chapters · live instruments</p>
+  <h1>Short-Term Options</h1>
+  <p class="deck">The mechanics, the math, and the sizing discipline of trading weeklies and 0DTE — taught by instruments you can break. Every number on this page is computed live; drag things.</p>
+
+  <div class="instrument" style="margin-top:30px">
+    <div class="inst-label"><span><b>The antagonist</b> — an at-the-money call decaying to expiry</span><span>S = $100 · K = 100 · IV 20% · Black-Scholes</span></div>
+    <div class="tiles" id="heroTiles"></div>
+    <div class="chart" id="heroChart" role="img" aria-label="Line chart of an at-the-money call option's value falling from 60 days to expiry, with decay accelerating in the final week"></div>
+    <p class="chart-cap">Time value doesn't leak — it melts, and the melt accelerates. Everything else in this manual is downstream of this curve: daily theta bleed per contract roughly <span class="num" id="heroCapNums"></span>. Hover the curve.</p>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#ch1"><span class="n">01</span>The machine</a></li>
+    <li><a href="#ch2"><span class="n">02</span>The squeeze</a></li>
+    <li><a href="#ch3"><span class="n">03</span>The strategy lab</a></li>
+    <li><a href="#ch4"><span class="n">04</span>The IV-crush room</a></li>
+    <li><a href="#ch5"><span class="n">05</span>The sizing engine</a></li>
+    <li><a href="#ch6"><span class="n">06</span>The rulebook</a></li>
+  </ul>
+</header>
+
+<!-- ================= CH 1 ================= -->
+<section id="ch1">
+  <div class="ch-head">
+    <div class="ch-index">01</div>
+    <div class="ch-title"><span class="kicker">Pricing &amp; the Greeks</span><h2>The machine</h2></div>
+  </div>
+  <div class="prose">
+    <p>An option is a contract on 100 shares. A <strong>call</strong> is the right to buy at the <strong>strike</strong> before <strong>expiration</strong>; a <strong>put</strong> is the right to sell. You pay a <strong>premium</strong> for that right — a “$2.50” option costs $250. The premium has two parts: <strong>intrinsic value</strong> (what exercising is worth right now) and <strong>extrinsic value</strong> (the market’s price for <em>possibility</em>). Short-term trading is a war fought entirely over the extrinsic part.</p>
+    <p>Four sensitivities — the Greeks — tell you what moves your P&amp;L:</p>
+  </div>
+  <div class="defs">
+    <div class="def"><span class="g">Δ delta</span><p>P&amp;L per $1 move in the stock — and, roughly, the market’s probability the option finishes in the money. A 0.20-delta call is priced like a ~20% shot.</p></div>
+    <div class="def"><span class="g">Θ theta</span><p>What you lose per day just from time passing. Not linear: it goes near-vertical in the last week. This is the rent you pay to hold the position.</p></div>
+    <div class="def"><span class="g">Γ gamma</span><p>How fast delta itself changes. Near expiry it explodes — small stock moves swing delta violently. Gamma is where the 300% days come from, in both directions.</p></div>
+    <div class="def"><span class="g">V vega</span><p>P&amp;L per 1-point change in implied volatility (IV) — the market’s expectation of movement. You can be right on direction and lose because IV collapsed.</p></div>
+  </div>
+  <div class="prose"><p>Here is the whole machine in one instrument. The solid curve is what the option is worth <em>today</em>; the thin angular line is what it will be worth <em>at expiry</em>. The gap between them is the extrinsic value you’re paying — and theta is that gap closing on a timer.</p></div>
+
+  <div class="instrument">
+    <div class="inst-label"><span><b>Instrument 01</b> — pricing explorer</span><span>stock at $100 · risk-free 4%</span></div>
+    <div class="seg" id="px-presets" role="group" aria-label="Presets"></div>
+    <div class="controls">
+      <div class="ctl"><label>Call / put <output id="px-kind-out">call</output></label>
+        <div class="seg" style="margin:0" id="px-kind"></div></div>
+      <div class="ctl"><label>Strike <output id="px-k-out"></output></label><input type="range" id="px-k" min="80" max="120" step="1" value="100"></div>
+      <div class="ctl"><label>Days to expiry <output id="px-dte-out"></output></label><input type="range" id="px-dte" min="0.5" max="60" step="0.5" value="45"></div>
+      <div class="ctl"><label>Implied volatility <output id="px-iv-out"></output></label><input type="range" id="px-iv" min="10" max="100" step="1" value="20"></div>
+    </div>
+    <div class="tiles" id="px-tiles"></div>
+    <div class="chart" id="px-chart" role="img" aria-label="Option value versus stock price: value today and value at expiry"></div>
+    <p class="chart-cap">Value per share as the stock moves, holding time and IV fixed. Hover to compare today’s value against expiry.</p>
+  </div>
+
+  <div class="try prose"><span class="chip">TRY</span>Load the <em>0DTE lottery</em> preset — note IV arrives already elevated at 60%, which is roughly what event-day options actually trade at. The whole option is a few cents per share with a single-digit delta: priced like the longshot it is. Now drag IV down to a calm 20% and watch it vanish entirely, then up toward 100% and watch it multiply without the stock moving at all — that’s vega, and around events it cuts both ways.</div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section id="ch2">
+  <div class="ch-head">
+    <div class="ch-index">02</div>
+    <div class="ch-title"><span class="kicker">What changes under 7 DTE</span><h2>The squeeze</h2></div>
+  </div>
+  <div class="prose">
+    <p>With 45 days to expiry you’re mostly betting on direction. With 5 days you’re betting on direction <strong>and</strong> timing <strong>and</strong> magnitude, simultaneously — the stock drifting up 2% <em>the week after</em> your Friday expiry pays you nothing. The trade-off that defines this zone: <strong>gamma pays you, theta bleeds you</strong>, and both grow violently as expiry approaches.</p>
+  </div>
+  <div class="instrument">
+    <div class="inst-label"><span><b>Instrument 02</b> — the gamma / theta scissors</span><span>ATM option · S = K = $100 · IV 20%</span></div>
+    <div class="grid2">
+      <div>
+        <div class="chart" id="gammaChart" role="img" aria-label="Gamma of an at-the-money option rising sharply as days to expiry approach zero"></div>
+        <p class="chart-cap"><b style="color:var(--accent-text)">Gamma</b> — convexity, the payer. Delta per $1 move.</p>
+      </div>
+      <div>
+        <div class="chart" id="thetaChart" role="img" aria-label="Daily theta cost of an at-the-money option rising sharply as days to expiry approach zero"></div>
+        <p class="chart-cap"><b style="color:var(--cmp)">Theta</b> — decay, the collector. Dollars lost per contract per day.</p>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Both curves hockey-stick together — you cannot buy the explosive gamma of a 1-DTE option without also paying its brutal rent. Now watch what this does to the classic beginner trade, the cheap out-of-the-money call:</p>
+  </div>
+  <div class="instrument">
+    <div class="inst-label"><span><b>Exhibit</b> — the 5%-OTM call at four ages</span><span>S $100 · K 105 · IV 20% · live-computed</span></div>
+    <div class="tscroll"><table class="dtable" id="otmTable"></table></div>
+    <p class="chart-cap">The last column is the leverage that draws people in: the closer to expiry, the more the <em>same overnight move</em> pays — the 7-day call nearly quadruples on a +2% gap. The middle columns are the price of that leverage: by 7 days out the odds have collapsed to ~4%, and each flat day erases over a third of the position. The 1-day row is the end state — at calm volatility the market marks this strike unreachable and the option at zero, which is why real 0DTE options trade at much higher IV.</p>
+  </div>
+  <div class="try prose"><span class="chip">TRY</span>Back in Instrument 01, set the 7-day 5%-OTM call, then mentally mark where the stock must close on Friday for you to break even. That distance — strike plus premium — is the move you are demanding the market deliver on your schedule.</div>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section id="ch3">
+  <div class="ch-head">
+    <div class="ch-index">03</div>
+    <div class="ch-title"><span class="kicker">Structures &amp; defined risk</span><h2>The strategy lab</h2></div>
+  </div>
+  <div class="prose">
+    <p>A bare option is one blunt bet. Structures — combinations of legs — let you choose exactly which risks you keep. The honest hierarchy for a first year: <strong>debit spreads</strong> (directional, cheap, capped both ways), then <strong>credit spreads</strong> (selling time, high win rate, inverted payoff), and only then the exotic stuff. The one absolute: <strong>never sell naked</strong>. Every structure here has a defined worst case.</p>
+  </div>
+  <div class="instrument">
+    <div class="inst-label"><span><b>Instrument 03</b> — payoff lab</span><span>stock at $100 · per contract (×100)</span></div>
+    <div class="seg" id="st-tabs" role="tablist" aria-label="Strategy"></div>
+    <p class="chart-cap" id="st-blurb" style="margin:0 2px 12px;color:var(--ink2)"></p>
+    <div class="controls">
+      <div class="ctl"><label>Days to expiry <output id="st-dte-out"></output></label><input type="range" id="st-dte" min="1" max="45" step="1" value="7"></div>
+      <div class="ctl"><label>Implied volatility <output id="st-iv-out"></output></label><input type="range" id="st-iv" min="12" max="70" step="1" value="22"></div>
+      <div class="ctl" id="st-w-wrap"><label>Wing width <output id="st-w-out"></output></label><input type="range" id="st-w" min="2" max="10" step="1" value="5"></div>
+    </div>
+    <div class="tiles" id="st-tiles"></div>
+    <div class="chart" id="st-chart" role="img" aria-label="Profit and loss at expiry versus stock price, with profit region shaded green and loss region shaded red"></div>
+    <div class="legend" id="st-legend"></div>
+    <p class="chart-cap">Solid line: P&amp;L if held to expiry. Dashed: P&amp;L if the stock got there <em>today</em> — notice how little a quick favorable move pays before expiry, and how the two lines converge as you drag days toward 1. “P(profit)” is the lognormal model’s estimate of finishing inside the green zone — treat it as a shape, not a promise.</p>
+  </div>
+  <div class="try prose"><span class="chip">TRY</span>Pick the <em>iron condor</em>, then drag DTE from 45 down to 1. The credit you collect shrinks, but the profit zone sharpens — this is why 0DTE condor selling exists, and the red shelves on both sides are why it occasionally removes an account. Then switch to the put credit spread and set DTE to 45: risking ~$420 to make ~$80 at a ~79% win probability is the going price of being the house.</div>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section id="ch4">
+  <div class="ch-head">
+    <div class="ch-index">04</div>
+    <div class="ch-title"><span class="kicker">Earnings &amp; implied volatility</span><h2>The IV-crush room</h2></div>
+  </div>
+  <div class="prose">
+    <p>Before earnings, IV inflates — the market bids up every option because a big move is coming. The moment the number is out, the uncertainty is gone and IV collapses. If you bought a straddle (a call and a put, same strike), you now own two options repriced at post-event volatility. This is how you watch a stock jump 4% and <em>still lose a third of your money</em>.</p>
+    <p>The tell is the <strong>implied move</strong> — roughly the straddle price divided by the stock price. That’s the move you’re paying for. Compare it to the stock’s actual historical earnings moves before you buy; if implied is 7% and the stock historically does 4%, you are the product.</p>
+  </div>
+  <div class="instrument">
+    <div class="inst-label"><span><b>Instrument 04</b> — earnings straddle, the morning after</span><span>S $100 · K 100 · bought at 7 DTE, marked next day</span></div>
+    <div class="controls">
+      <div class="ctl"><label>IV before earnings <output id="iv-pre-out"></output></label><input type="range" id="iv-pre" min="30" max="120" step="1" value="60"></div>
+      <div class="ctl"><label>IV after earnings <output id="iv-post-out"></output></label><input type="range" id="iv-post" min="10" max="80" step="1" value="28"></div>
+    </div>
+    <div class="tiles" id="iv-tiles"></div>
+    <div class="chart" id="iv-chart" role="img" aria-label="Straddle profit and loss versus the size of the post-earnings move, with and without the volatility crush"></div>
+    <div class="legend" id="iv-legend"></div>
+    <p class="chart-cap">Both lines are the same straddle one day later. The gap between them is pure vega — value destroyed by the IV reset, before the stock even moves. Dashed markers show the implied move you paid for.</p>
+  </div>
+  <div class="try prose"><span class="chip">TRY</span>Set IV-after equal to IV-before and see the friendly curve you <em>imagined</em> you were buying. Then crush it back down. Professionals are usually on the other side of this trade — selling the inflated straddle with defined-risk wings — precisely because the implied move tends to be overpriced.</div>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section id="ch5">
+  <div class="ch-head">
+    <div class="ch-index">05</div>
+    <div class="ch-title"><span class="kicker">Position sizing &amp; ruin</span><h2>The sizing engine</h2></div>
+  </div>
+  <div class="prose">
+    <p>Everything above is table stakes. This chapter is the actual edge. Two facts to internalize: <strong>expected value per trade is not the same as expected growth of your account</strong> — repeated percentage bets compound geometrically, and volatility itself drags growth down. And <strong>lose 50%, need +100% back</strong>. Position size is the knob that decides whether a decent strategy compounds or dies.</p>
+    <p>The engine below runs thousands of account histories. Pick a trader profile — or build your own — then watch what the <em>same trades</em> do at different sizes. Identical wins and losses, in identical order; only the fraction risked changes.</p>
+  </div>
+  <div class="instrument">
+    <div class="inst-label"><span><b>Instrument 05</b> — Monte Carlo sizing engine</span><span id="mc-meta" class="num"></span></div>
+    <div class="seg" id="mc-profiles" role="group" aria-label="Trader profile"></div>
+    <div class="controls">
+      <div class="ctl"><label>Win rate <output id="mc-p-out"></output></label><input type="range" id="mc-p" min="5" max="95" step="1" value="40"></div>
+      <div class="ctl"><label>Avg win (% of risk) <output id="mc-w-out"></output></label><input type="range" id="mc-w" min="10" max="400" step="5" value="150"></div>
+      <div class="ctl"><label>Avg loss (% of risk) <output id="mc-l-out"></output></label><input type="range" id="mc-l" min="10" max="100" step="5" value="55"></div>
+      <div class="ctl"><label>Trades <output id="mc-n-out"></output></label><input type="range" id="mc-n" min="50" max="400" step="25" value="200"></div>
+      <div class="ctl"><label>Risk per trade <output id="mc-f-out"></output></label><input type="range" id="mc-f" min="0.5" max="30" step="0.5" value="5"></div>
+    </div>
+    <div class="tiles" id="mc-tiles"></div>
+    <div class="chart" id="mc-fan" role="img" aria-label="Sample account equity paths on a logarithmic scale, with the median path emphasized"></div>
+    <p class="chart-cap" id="mc-fan-cap"></p>
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <div class="chart" id="mc-cmp" role="img" aria-label="Median account equity over time for four position sizes"></div>
+        <p class="chart-cap">Median account path at four sizes — same trades, same order. Log scale.</p>
+      </div>
+      <div>
+        <div class="chart" id="mc-hist" role="img" aria-label="Distribution of final account values"></div>
+        <p class="chart-cap">Where the accounts end up at your chosen size. Note the axis is logarithmic — each step is a 10× difference.</p>
+      </div>
+    </div>
+    <details><summary>View the four-size comparison as a table</summary>
+      <div class="tscroll"><table class="dtable" id="mc-table"></table></div>
+    </details>
+  </div>
+  <div class="prose">
+    <p>Run the <em>0DTE lottery buyer</em>. That profile has a per-trade expected value of about −4% of risk — roughly what studies of retail 0DTE flow imply once spreads and the volatility premium are paid. No size saves it; bigger size just decides how fast. Now run the <em>disciplined spread trader</em> and notice something uncomfortable: at 25% risk the <em>median</em> outcome is spectacular — and roughly a third of accounts still get cut in half on the way. The catch is the input: that profile <em>assumes</em> you know your edge. You won’t. Your first two hundred trades are how you find out whether your true win rate is 40% or 31%, and the only sizing that survives the finding-out period is small.</p>
+    <p>That is the real argument for the 1–2% rule. It isn’t timidity — it’s the recognition that early on, <strong>your edge estimate is the riskiest position you hold</strong>.</p>
+  </div>
+  <div class="try prose"><span class="chip">TRY</span>Take the disciplined profile and drop the win rate from 40 to 32 — a difference you could not detect in months of trading. Watch what happens to each size. Then find the largest risk level where that mistake is survivable. That number is your answer to “how much should I bet?”</div>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section id="ch6">
+  <div class="ch-head">
+    <div class="ch-index">06</div>
+    <div class="ch-title"><span class="kicker">Discipline &amp; mechanics</span><h2>The rulebook</h2></div>
+  </div>
+  <div class="prose"><p>The instruments above are the <em>why</em>. This is the <em>what</em> — the operating rules that separate the small minority who survive short-term options from everyone else.</p></div>
+  <ul class="rules">
+    <li><div><b>Risk 1–2% of the account per trade.</b><span>On $10k, that’s $100–200 of premium at genuine risk. It feels absurdly small; it’s the only size that survives the losing streak that is statistically guaranteed to come.</span></div></li>
+    <li><div><b>Define both exits before entry.</b><span>“Out at −50% of premium or +100%, or by Wednesday — whichever comes first.” Short-dated options do not give you time to hope.</span></div></li>
+    <li><div><b>Take profits mechanically.</b><span>The signature account-killer isn’t losing trades — it’s the +150% winner ridden back to zero on expiration day because it could 10×.</span></div></li>
+    <li><div><b>Defined-risk structures only, for at least a year.</b><span>Spreads and long options. Nothing that can lose more than you paid. Never naked short options.</span></div></li>
+    <li><div><b>Journal every trade.</b><span>Thesis, entry, exit, and what the Greeks did to you. After 50 trades the journal will tell you whether you have an edge or have been paying a casino’s rake.</span></div></li>
+    <li><div><b>Never average down on a short-dated long option.</b><span>Theta guarantees the second tranche decays faster than the first.</span></div></li>
+  </ul>
+  <div class="mech">
+    <div class="def"><span class="g">PDT rule</span><p>Under $25k equity in a US margin account: three day-trades per rolling five business days. Cash accounts avoid it but settle T+1.</p></div>
+    <div class="def"><span class="g">Assignment</span><p>Short ITM equity options can be assigned any time (American-style). Index options like SPX/XSP are European-style and cash-settled — no early assignment.</p></div>
+    <div class="def"><span class="g">Taxes</span><p>Short-term gains are ordinary income in the US. Broad-based index options (SPX, XSP) get 60/40 long/short-term treatment regardless of holding period.</p></div>
+    <div class="def"><span class="g">Liquidity</span><p>Trade only tight bid–ask markets (SPY/SPX/QQQ, mega-caps). A $0.30 spread on a $1.50 option is a 20% toll, charged both ways. Always limit orders.</p></div>
+    <div class="def"><span class="g">Weekends</span><p>Holding short-dated long options over a weekend pays two days of theta for zero trading opportunity.</p></div>
+    <div class="def"><span class="g">The progression</span><p>Paper trade a month → 1-lot debit spreads, 7–14 DTE, for three months → read the journal → only then decide if shorter and bigger is justified by your data.</p></div>
+  </ul>
+  </div>
+  <div class="prose">
+    <p>The honest close: most short-term options buyers lose money over a year, a small tail does very well, and it is genuinely hard to distinguish skill from survivorship. “High risk, high return” is accurate only if you append <em>high variance, negative median</em>. Play the version of the game where skill can eventually show up — small, defined, journaled — and the instruments above stop being warnings and start being tools.</p>
+  </div>
+  <div class="footer">
+    Educational material, not financial advice. Prices are Black-Scholes ideals with a 4% risk-free rate and no dividends; real markets add spreads, slippage, early-assignment risk, and gap risk that make every number here look generous. The Monte Carlo engine models trade outcomes as fixed win/loss multiples — real distributions have fatter tails.
+  </div>
+</section>
+</div>
+
+<script>
+'use strict';
+/* ================= math ================= */
+function erf(x){
+  const s = x<0 ? -1 : 1; x = Math.abs(x);
+  const t = 1/(1+0.3275911*x);
+  const y = 1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return s*y;
+}
+const ncdf = x => 0.5*(1+erf(x/Math.SQRT2));
+const npdf = x => Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI);
+const R = 0.04;
+function bs(S,K,T,sig,kind){
+  if(T<=0){
+    const iv = kind==='call'? Math.max(S-K,0): Math.max(K-S,0);
+    return {price:iv, delta: iv>0?(kind==='call'?1:-1):0, gamma:0, theta:0, vega:0};
+  }
+  const sq=Math.sqrt(T);
+  const d1=(Math.log(S/K)+(R+0.5*sig*sig)*T)/(sig*sq), d2=d1-sig*sq;
+  const disc=Math.exp(-R*T);
+  let price,delta,thetaY;
+  if(kind==='call'){
+    price=S*ncdf(d1)-K*disc*ncdf(d2); delta=ncdf(d1);
+    thetaY=-S*npdf(d1)*sig/(2*sq)-R*K*disc*ncdf(d2);
+  }else{
+    price=K*disc*ncdf(-d2)-S*ncdf(-d1); delta=ncdf(d1)-1;
+    thetaY=-S*npdf(d1)*sig/(2*sq)+R*K*disc*ncdf(-d2);
+  }
+  return {price,delta,gamma:npdf(d1)/(S*sig*sq),theta:thetaY/365,vega:S*npdf(d1)*sq/100};
+}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* self-test vs Python reference implementation */
+(function(){
+  const t = bs(100,100,45/365,0.20,'call');
+  const ref = {price:3.047,delta:0.542,gamma:0.0565,theta:-0.0366,vega:0.1393};
+  for(const k in ref) if(Math.abs(t[k]-ref[k])>0.002) console.warn('BS self-test mismatch',k,t[k],ref[k]);
+})();
+
+/* ================= formatting ================= */
+const fUSD  = (v,d=2)=>(v<0?'−$':'$')+Math.abs(v).toFixed(d);
+const fSUSD = (v,d=0)=>(v<0?'−$':'+$')+Math.abs(v).toFixed(d);
+const fPct  = (v,d=0)=>(v*100).toFixed(d)+'%';
+const fSPct = (v,d=0)=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(d)+'%';
+const fX    = v => v>=100? Math.round(v)+'×' : v>=10? v.toFixed(1)+'×' : v>=0.1? v.toFixed(2)+'×' : v.toFixed(3)+'×';
+
+/* ================= chart engine ================= */
+const NS='http://www.w3.org/2000/svg';
+function E(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
+function niceTicks(min,max,n=5){
+  if(min===max){min-=1;max+=1}
+  const span=max-min, step0=Math.pow(10,Math.floor(Math.log10(span/n)));
+  let step=step0; for(const m of [1,2,2.5,5,10]){ if(span/(step0*m)<=n){step=step0*m;break} }
+  const t=[]; for(let v=Math.ceil(min/step)*step; v<=max+1e-9; v+=step) t.push(Math.abs(v)<step*1e-6?0:v);
+  return t;
+}
+function logTicks(min,max){
+  const lo=Math.log10(min), hi=Math.log10(max), t=[];
+  for(let e=Math.ceil(lo-1e-9); e<=Math.floor(hi+1e-9); e++) t.push(Math.pow(10,e));
+  if(t.length>=3) return t;
+  if(t.length>=1 && hi-lo>0.9){
+    const t2=[]; for(let e=Math.floor(lo)-1;e<=Math.ceil(hi);e++) for(const m of [1,2,5]){const v=m*Math.pow(10,e); if(v>=min*0.999&&v<=max*1.001) t2.push(v)}
+    if(t2.length>=3) return t2;
+  }
+  return niceTicks(min,max,4).filter(v=>v>0);
+}
+const charts=[];
+const ro=new ResizeObserver(entries=>{for(const en of entries){const c=charts.find(c=>c.host===en.target);if(c)c.draw()}});
+function chart(hostId){
+  const host=document.getElementById(hostId);
+  const c={host,spec:null,
+    update(spec){this.spec=spec;this.draw()},
+    draw(){
+      const spec=this.spec; if(!spec) return;
+      host.innerHTML='';
+      const W=Math.max(host.clientWidth||640,280), H=spec.height||300;
+      const ml=spec.ml??50, mr=spec.mr??16, mt=14, mb=spec.x.label?46:32;
+      const svg=E('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H},host);
+      svg.style.width='100%';svg.style.height='auto';
+      const xd=spec.x.domain, yd=spec.y.domain, log=!!spec.y.log;
+      const xr=v=>ml+(v-xd[0])/(xd[1]-xd[0])*(W-ml-mr);
+      const ty=v=>log?Math.log10(Math.max(v,1e-9)):v;
+      const y0=ty(yd[0]), y1=ty(yd[1]);
+      const yr=v=>H-mb-(ty(v)-y0)/(y1-y0)*(H-mb-mt);
+      /* grid + y ticks */
+      const yticks=spec.y.ticks||(log?logTicks(yd[0],yd[1]):niceTicks(yd[0],yd[1],spec.y.n||5));
+      for(const v of yticks){
+        const yy=yr(v); if(yy<mt-4||yy>H-mb+4) continue;
+        E('line',{x1:ml,x2:W-mr,y1:yy,y2:yy,style:'stroke:var(--grid);stroke-width:1'},svg);
+        const tx=E('text',{x:ml-8,y:yy+3.5,'text-anchor':'end'},svg);
+        tx.textContent=spec.y.fmt?spec.y.fmt(v):v;
+      }
+      /* x ticks */
+      const xticks=spec.x.ticks||niceTicks(Math.min(xd[0],xd[1]),Math.max(xd[0],xd[1]),spec.x.n||6);
+      for(const v of xticks){
+        const xx=xr(v); if(xx<ml-2||xx>W-mr+2) continue;
+        E('line',{x1:xx,x2:xx,y1:H-mb,y2:H-mb+4,style:'stroke:var(--axis);stroke-width:1'},svg);
+        const tx=E('text',{x:xx,y:H-mb+16,'text-anchor':'middle'},svg);
+        tx.textContent=spec.x.fmt?spec.x.fmt(v):v;
+      }
+      /* baseline + zero line */
+      E('line',{x1:ml,x2:W-mr,y1:H-mb,y2:H-mb,style:'stroke:var(--axis);stroke-width:1'},svg);
+      if(spec.zeroLine && yd[0]<0 && yd[1]>0)
+        E('line',{x1:ml,x2:W-mr,y1:yr(0),y2:yr(0),style:'stroke:var(--axis);stroke-width:1.2'},svg);
+      /* axis titles */
+      if(spec.y.label){const t=E('text',{x:ml,y:mt-3,'text-anchor':'start'},svg);t.textContent=spec.y.label}
+      if(spec.x.label){const t=E('text',{x:W-mr,y:H-8,'text-anchor':'end','font-weight':'600'},svg);t.textContent=spec.x.label}
+      const clip=E('clipPath',{id:hostId+'-cl'},svg);
+      E('rect',{x:ml,y:mt-2,width:W-ml-mr,height:H-mb-mt+2},clip);
+      const plot=E('g',{'clip-path':`url(#${hostId}-cl)`},svg);
+      /* ref vertical lines */
+      for(const rl of spec.refX||[]){
+        const xx=xr(rl.v);
+        E('line',{x1:xx,x2:xx,y1:mt,y2:H-mb,style:'stroke:var(--muted);stroke-width:1','stroke-dasharray':'3 4'},plot);
+        if(rl.label){const t=E('text',{x:xx+4,y:mt+10,class:'ann'},svg);t.textContent=rl.label}
+      }
+      const path=pts=>pts.map((p,i)=>(i?'L':'M')+xr(p[0]).toFixed(1)+','+yr(p[1]).toFixed(1)).join('');
+      /* series */
+      for(const s of spec.series||[]){
+        if(s.type==='bars'){
+          const bw=Math.max((W-ml-mr)/s.pts.length-2,1.5);
+          for(const p of s.pts){
+            const xx=xr(p[0])-bw/2, yy=yr(p[1]), hh=Math.max(H-mb-yy,0);
+            if(hh<0.5) continue;
+            const r=Math.min(3,bw/2,hh);
+            E('path',{d:`M${xx},${H-mb} L${xx},${yy+r} Q${xx},${yy} ${xx+r},${yy} L${xx+bw-r},${yy} Q${xx+bw},${yy} ${xx+bw},${yy+r} L${xx+bw},${H-mb} Z`,
+              style:`fill:${s.color}`},plot);
+          }
+          continue;
+        }
+        if(s.zones){ /* payoff: split fills at zero */
+          const segs=[];let cur=[s.pts[0]];
+          for(let i=1;i<s.pts.length;i++){
+            const a=s.pts[i-1],b=s.pts[i];
+            if((a[1]>=0)!==(b[1]>=0)){
+              const t=a[1]/(a[1]-b[1]),xz=a[0]+t*(b[0]-a[0]);
+              cur.push([xz,0]);segs.push(cur);cur=[[xz,0]];
+            }
+            cur.push(b);
+          }
+          segs.push(cur);
+          for(const seg of segs){
+            const pos=seg.some(p=>p[1]>1e-9)||(!seg.some(p=>p[1]<-1e-9)&&seg[Math.floor(seg.length/2)][1]>=0);
+            const d=path(seg)+`L${xr(seg[seg.length-1][0]).toFixed(1)},${yr(0).toFixed(1)}L${xr(seg[0][0]).toFixed(1)},${yr(0).toFixed(1)}Z`;
+            E('path',{d,style:`fill:color-mix(in srgb, ${pos?'var(--good)':'var(--bad)'} 13%, transparent)`},plot);
+          }
+        }
+        if(s.band){ /* [x, lo, hi] band */
+          const up=s.pts.map(p=>[p[0],p[2]]), dn=[...s.pts].reverse().map(p=>[p[0],p[1]]);
+          const d=path(up)+dn.map(p=>'L'+xr(p[0]).toFixed(1)+','+yr(p[1]).toFixed(1)).join('')+'Z';
+          E('path',{d,style:`fill:color-mix(in srgb, ${s.color} 10%, transparent)`},plot);
+          continue;
+        }
+        const el=E('path',{d:path(s.pts),fill:'none',style:`stroke:${s.color};stroke-width:${s.w||2};opacity:${s.opacity??1}`+(s.dash?`;stroke-dasharray:${s.dash}`:'')+';stroke-linejoin:round;stroke-linecap:round'},plot);
+        if(s.heroDraw)el.setAttribute('class','hero-draw');
+        if(s.directLabel){
+          const last=s.pts[s.pts.length-1];
+          const t=E('text',{x:xr(last[0])+6,y:yr(last[1])+4,class:'dl',style:`fill:${s.color}`},svg);
+          t.textContent=s.label;
+        }
+      }
+      /* annotated dots */
+      for(const a of spec.dots||[]){
+        E('circle',{cx:xr(a.x),cy:yr(a.y),r:4,style:'fill:var(--accent);stroke:var(--surface);stroke-width:2'},svg);
+        if(a.label){
+          const t=E('text',{x:xr(a.x)+(a.dx??8),y:yr(a.y)+(a.dy??-8),class:'ann','text-anchor':a.anchor||'start'},svg);
+          t.textContent=a.label;
+        }
+      }
+      /* hover layer */
+      if(spec.hover){
+        const cross=E('line',{x1:0,x2:0,y1:mt,y2:H-mb,style:'stroke:var(--muted);stroke-width:1;opacity:0','stroke-dasharray':'2 3'},svg);
+        let tt=host.querySelector('.tt');
+        if(!tt){tt=document.createElement('div');tt.className='tt';host.appendChild(tt)}
+        const ov=E('rect',{x:ml,y:mt,width:W-ml-mr,height:H-mb-mt,fill:'transparent'},svg);
+        ov.style.cursor='crosshair';
+        const move=ev=>{
+          const r=svg.getBoundingClientRect();
+          const px=(ev.clientX-r.left)*(W/r.width);
+          const xv=xd[0]+(px-ml)/(W-ml-mr)*(xd[1]-xd[0]);
+          const info=spec.hover(xv); if(!info){tt.style.display='none';cross.style.opacity=0;return}
+          const sx=xr(info.x);
+          cross.setAttribute('x1',sx);cross.setAttribute('x2',sx);cross.style.opacity=0.8;
+          tt.innerHTML='<div class="t">'+info.title+'</div>'+info.rows.map(rw=>
+            `<div class="r"><span>${rw.sw?`<span class="sw" style="background:${rw.sw}"></span>`:''}${rw.l}</span><b>${rw.v}</b></div>`).join('');
+          tt.style.display='block';
+          const hr=host.getBoundingClientRect();
+          let lx=(sx/W)*hr.width+12;
+          if(lx+tt.offsetWidth>hr.width-4) lx=(sx/W)*hr.width-tt.offsetWidth-12;
+          tt.style.left=Math.max(lx,0)+'px';
+          tt.style.top=Math.max(((ev.clientY-hr.top)-tt.offsetHeight-14),2)+'px';
+        };
+        ov.addEventListener('pointermove',move);
+        ov.addEventListener('pointerleave',()=>{tt.style.display='none';cross.style.opacity=0});
+      }
+    }};
+  charts.push(c); ro.observe(host); return c;
+}
+function tiles(id,items){
+  document.getElementById(id).innerHTML=items.map(t=>
+    `<div class="tile"><div class="l">${t.l}</div><div class="v ${t.cls||''}">${t.v}</div>${t.s?`<div class="s">${t.s}</div>`:''}</div>`).join('');
+}
+const nearest=(pts,xv)=>pts.reduce((a,b)=>Math.abs(b[0]-xv)<Math.abs(a[0]-xv)?b:a);
+
+/* ================= HERO ================= */
+(function(){
+  const IV=0.20,S=100;
+  const pts=[];for(let d=60;d>=0.25;d-=0.25)pts.push([d,bs(S,100,d/365,IV,'call').price]);
+  pts.push([0,0]);
+  const th=d=>bs(S,100,d/365,IV,'call').theta*100;
+  tiles('heroTiles',[
+    {l:'45 days out',v:fUSD(-th(45),2)+'/day',s:'decay per contract — gentle rent'},
+    {l:'7 days out',v:fUSD(-th(7),2)+'/day',s:'the bleed more than doubles'},
+    {l:'final day',v:fUSD(-th(1),2)+'/day',cls:'down',s:'≈6× the 45-day rate'},
+  ]);
+  document.getElementById('heroCapNums').textContent=
+    `${fUSD(-th(45),2)} at 45 DTE → ${fUSD(-th(7),2)} at 7 DTE → ${fUSD(-th(1),2)} on the last day`;
+  chart('heroChart').update({
+    height:290,
+    x:{domain:[60,0],label:'days to expiry',fmt:v=>v},
+    y:{domain:[0,3.7],fmt:v=>'$'+(v*100).toFixed(0),label:'time value per contract'},
+    series:[{pts,color:'var(--accent)',w:2.5,heroDraw:true}],
+    dots:[45,21,7,1].map(d=>({x:d,y:bs(S,100,d/365,IV,'call').price,label:d+' DTE',dy:-10,anchor:d===1?'end':'start',dx:d===1?-6:8})),
+    hover:xv=>{
+      const p=nearest(pts,xv);if(p[0]<=0)return null;
+      const g=bs(S,100,p[0]/365,IV,'call');
+      return {x:p[0],title:p[0].toFixed(1)+' days to expiry',rows:[
+        {l:'value',v:fUSD(g.price*100,0),sw:'var(--accent)'},
+        {l:'theta / day',v:fUSD(g.theta*100,2)},
+      ]};
+    }
+  });
+})();
+
+/* ================= CH1: pricing explorer ================= */
+(function(){
+  const S=100;
+  const els={k:document.getElementById('px-k'),dte:document.getElementById('px-dte'),iv:document.getElementById('px-iv')};
+  let kind='call';
+  const kindSeg=document.getElementById('px-kind');
+  for(const k of ['call','put']){
+    const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k===kind);
+    b.onclick=()=>{kind=k;document.getElementById('px-kind-out').textContent=k;
+      kindSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===k));render()};
+    kindSeg.appendChild(b);
+  }
+  const presets=[
+    ['45 DTE ATM',{k:100,dte:45,iv:20,kind:'call'}],
+    ['7 DTE ATM',{k:100,dte:7,iv:20,kind:'call'}],
+    ['0DTE lottery (5% OTM)',{k:105,dte:1,iv:60,kind:'call'}],
+    ['Panic put, high IV',{k:95,dte:7,iv:55,kind:'put'}],
+  ];
+  const pWrap=document.getElementById('px-presets');
+  for(const [name,cfg] of presets){
+    const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{els.k.value=cfg.k;els.dte.value=cfg.dte;els.iv.value=cfg.iv;kind=cfg.kind;
+      document.getElementById('px-kind-out').textContent=kind;
+      kindSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===kind));
+      pWrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+    pWrap.appendChild(b);
+  }
+  const ch=chart('px-chart');
+  function render(){
+    const K=+els.k.value,dte=+els.dte.value,iv=+els.iv.value/100,T=dte/365;
+    document.getElementById('px-k-out').textContent='$'+K;
+    document.getElementById('px-dte-out').textContent=dte+(dte===1?' day':' days');
+    document.getElementById('px-iv-out').textContent=Math.round(iv*100)+'%';
+    const g=bs(S,K,T,iv,kind);
+    const intrinsic=kind==='call'?Math.max(S-K,0):Math.max(K-S,0);
+    tiles('px-tiles',[
+      {l:'price / contract',v:fUSD(g.price*100,0),s:fUSD(intrinsic*100,0)+' intrinsic + '+fUSD((g.price-intrinsic)*100,0)+' time value'},
+      {l:'delta',v:g.delta.toFixed(2),s:'≈ '+Math.round(Math.abs(g.delta)*100)+'% odds of finishing ITM'},
+      {l:'gamma',v:g.gamma.toFixed(3),s:'delta gained per $1 move'},
+      {l:'theta / day',v:fUSD(g.theta*100,2),cls:g.theta<0?'down':'up',s:g.theta<0?'the daily rent':'positive — deep-ITM discount unwinding'},
+      {l:'vega / IV pt',v:fUSD(g.vega*100,2),s:'per 1-point IV change'},
+    ]);
+    const now=[],exp=[];
+    for(let s=80;s<=120.001;s+=0.25){
+      now.push([s,bs(s,K,T,iv,kind).price]);
+      exp.push([s,kind==='call'?Math.max(s-K,0):Math.max(K-s,0)]);
+    }
+    const ymax=Math.max(now[0][1],now[now.length-1][1],exp[0][1],exp[exp.length-1][1],g.price*1.5,1)*1.06;
+    ch.update({height:300,
+      x:{domain:[80,120],label:'stock price',fmt:v=>'$'+v},
+      y:{domain:[0,ymax],fmt:v=>'$'+v.toFixed(0),label:'option value, $/share'},
+      refX:[{v:K,label:'strike'},{v:S,label:''}],
+      series:[
+        {pts:exp,color:'var(--muted)',w:1.5,label:'at expiry',directLabel:false},
+        {pts:now,color:'var(--accent)',w:2.5,label:'today'},
+      ],
+      hover:xv=>{
+        const p=nearest(now,xv);
+        return {x:p[0],title:'stock at $'+p[0].toFixed(2),rows:[
+          {l:'value today',v:fUSD(p[1]*100,0),sw:'var(--accent)'},
+          {l:'value at expiry',v:fUSD(nearest(exp,xv)[1]*100,0),sw:'var(--muted)'},
+        ]};
+      }
+    });
+    document.getElementById('st-blurb');
+  }
+  ['input'].forEach(ev=>{els.k.addEventListener(ev,render);els.dte.addEventListener(ev,render);els.iv.addEventListener(ev,render)});
+  render();
+})();
+
+/* ================= CH2: scissors + OTM table ================= */
+(function(){
+  const gpts=[],tpts=[];
+  for(let d=60;d>=0.5;d-=0.25){
+    const g=bs(100,100,d/365,0.20,'call');
+    gpts.push([d,g.gamma]); tpts.push([d,-g.theta*100]);
+  }
+  chart('gammaChart').update({height:230,ml:44,
+    x:{domain:[60,0],label:'days to expiry'},
+    y:{domain:[0,0.42],fmt:v=>v.toFixed(1)},
+    series:[{pts:gpts,color:'var(--accent)',w:2.5}],
+    hover:xv=>{const p=nearest(gpts,xv);return{x:p[0],title:p[0].toFixed(1)+' DTE',rows:[{l:'gamma',v:p[1].toFixed(3),sw:'var(--accent)'}]}}
+  });
+  chart('thetaChart').update({height:230,ml:44,
+    x:{domain:[60,0],label:'days to expiry'},
+    y:{domain:[0,24],fmt:v=>'$'+v},
+    series:[{pts:tpts,color:'var(--cmp)',w:2.5}],
+    hover:xv=>{const p=nearest(tpts,xv);return{x:p[0],title:p[0].toFixed(1)+' DTE',rows:[{l:'decay / day',v:fUSD(p[1],2),sw:'var(--cmp)'}]}}
+  });
+  /* OTM call table */
+  const rows=[45,21,7,1].map(d=>{
+    const g=bs(100,105,d/365,0.20,'call');
+    const after=bs(102,105,Math.max(d-1,0.02)/365,0.20,'call');
+    const chg=g.price>0.0005?(after.price/g.price-1):NaN;
+    return {d,g,chg};
+  });
+  document.getElementById('otmTable').innerHTML=
+    '<tr><th>K = $105 call</th><th>price / contract</th><th>delta (≈ odds ITM)</th><th>theta / day</th><th>stock +2% overnight</th></tr>'+
+    rows.map(r=>`<tr><td>${r.d} ${r.d===1?'day':'days'} out</td><td>${fUSD(r.g.price*100,r.g.price<0.2?2:0)}</td><td>${r.g.delta.toFixed(2)}</td><td>${fUSD(r.g.theta*100,2)}</td><td class="${isNaN(r.chg)?'':r.chg>=0?'up':'down'}">${isNaN(r.chg)?'—':fSPct(r.chg)}</td></tr>`).join('');
+})();
+
+/* ================= CH3: strategy lab ================= */
+(function(){
+  const S=100;
+  const STRATS={
+    'Long call':{
+      blurb:'The blunt instrument: pay premium, unlimited upside, lose it all below the strike. You need direction, size and speed all at once.',
+      width:false, legs:w=>[{kind:'call',k:100,q:1}]},
+    'Call debit spread':{
+      blurb:'Buy the 100 call, sell one further out. Caps your upside but slashes the cost, the theta bleed, and the IV exposure. The honest first structure.',
+      width:true, legs:w=>[{kind:'call',k:100,q:1},{kind:'call',k:100+w,q:-1}]},
+    'Put credit spread':{
+      blurb:'Sell a put below the market, buy a cheaper one beneath it as insurance. Collect a small credit that you keep if the stock behaves — the inverted bet: high win rate, ugly loss when wrong.',
+      width:true, legs:w=>[{kind:'put',k:95,q:-1},{kind:'put',k:95-w,q:1}]},
+    'Long straddle':{
+      blurb:'Buy the call and the put at the same strike: a pure bet on movement, direction-agnostic. Twice the premium means twice the rent — and maximum vulnerability to IV crush.',
+      width:false, legs:w=>[{kind:'call',k:100,q:1},{kind:'put',k:100,q:1}]},
+    'Iron condor':{
+      blurb:'Sell a call spread above and a put spread below: a bet that nothing happens. Collects theta from both sides; the shelves at each end are where condor sellers go to die.',
+      width:true, legs:w=>[{kind:'call',k:105,q:-1},{kind:'call',k:105+w,q:1},{kind:'put',k:95,q:-1},{kind:'put',k:95-w,q:1}]},
+  };
+  let cur='Call debit spread';
+  const tabs=document.getElementById('st-tabs');
+  for(const name in STRATS){
+    const b=document.createElement('button');b.textContent=name;b.setAttribute('role','tab');
+    b.setAttribute('aria-pressed',name===cur);
+    b.onclick=()=>{cur=name;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===cur));render()};
+    tabs.appendChild(b);
+  }
+  const els={dte:document.getElementById('st-dte'),iv:document.getElementById('st-iv'),w:document.getElementById('st-w')};
+  const ch=chart('st-chart');
+  function legVal(l,s,T,iv){return l.q*bs(s,l.k,T,iv,l.kind).price}
+  function render(){
+    const st=STRATS[cur], dte=+els.dte.value, iv=+els.iv.value/100, w=+els.w.value, T=dte/365;
+    document.getElementById('st-dte-out').textContent=dte+(dte===1?' day':' days');
+    document.getElementById('st-iv-out').textContent=Math.round(iv*100)+'%';
+    document.getElementById('st-w-out').textContent='$'+w;
+    document.getElementById('st-w-wrap').style.opacity=st.width?1:.35;
+    els.w.disabled=!st.width;
+    document.getElementById('st-blurb').textContent=st.blurb;
+    const legs=st.legs(w);
+    const cost=legs.reduce((a,l)=>a+legVal(l,S,T,iv),0); /* + = debit */
+    const pay=s=>legs.reduce((a,l)=>a+l.q*(l.kind==='call'?Math.max(s-l.k,0):Math.max(l.k-s,0)),0)-cost;
+    const t0 =s=>legs.reduce((a,l)=>a+legVal(l,s,T,iv),0)-cost;
+    const expP=[],nowP=[];
+    for(let s=80;s<=120.001;s+=0.2){expP.push([s,pay(s)*100]);nowP.push([s,t0(s)*100])}
+    /* stats */
+    let maxP=-1e9,maxL=1e9;
+    for(const p of expP){maxP=Math.max(maxP,p[1]);maxL=Math.min(maxL,p[1])}
+    let hiData=maxP,loData=maxL;
+    for(const p of nowP){hiData=Math.max(hiData,p[1]);loData=Math.min(loData,p[1])}
+    const slopeEndUp=pay(140)-pay(139)>1e-9, slopeEndDn=pay(60)-pay(61)>1e-9;
+    const uncapped=slopeEndUp||slopeEndDn;
+    /* breakevens */
+    const bes=[];
+    for(let i=1;i<expP.length;i++){const a=expP[i-1],b=expP[i];
+      if((a[1]>=0)!==(b[1]>=0)){const t=a[1]/(a[1]-b[1]);bes.push(a[0]+t*(b[0]-a[0]))}}
+    /* P(profit) under lognormal at expiry */
+    const mu=Math.log(S)+(R-0.5*iv*iv)*T, sd=iv*Math.sqrt(T);
+    let pp=0,tot=0;
+    for(let i=0;i<=600;i++){
+      const z=-4+8*i/600, s=Math.exp(mu+sd*z), wgt=npdf(z);
+      tot+=wgt; if(pay(s)>0)pp+=wgt;
+    }
+    pp/=tot;
+    const isCredit=cost<0;
+    tiles('st-tiles',[
+      {l:isCredit?'credit received':'net debit',v:fUSD(Math.abs(cost)*100,0),s:isCredit?'yours if it expires worthless':'your total risk on the table'},
+      {l:'max profit',v:uncapped&&maxP>=expP[expP.length-1][1]-1e-6&&slopeEndUp?'uncapped':fSUSD(maxP,0),cls:'up',s:'at expiry'},
+      {l:'max loss',v:fSUSD(maxL,0),cls:'down',s:'at expiry'},
+      {l:'breakeven'+(bes.length>1?'s':''),v:bes.length?bes.map(b=>'$'+b.toFixed(1)).join(' / '):'—',s:'stock at expiry'},
+      {l:'P(profit)',v:fPct(pp),s:'lognormal model, at expiry'},
+    ]);
+    const ymin=Math.min(loData,-Math.abs(hiData)*0.15)*1.15-20, ymax=Math.max(hiData,40)*1.15+20;
+    ch.update({height:320,ml:56,zeroLine:true,
+      x:{domain:[80,120],label:'stock at expiry',fmt:v=>'$'+v},
+      y:{domain:[ymin,ymax],fmt:v=>(v<0?'−$':'$')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':Math.abs(v).toFixed(0)),label:'P&L per contract'},
+      series:[
+        {pts:expP,color:'var(--ink2)',w:2.2,zones:true},
+        {pts:nowP,color:'var(--accent)',w:2,dash:'5 4'},
+      ],
+      hover:xv=>{const p=nearest(expP,xv);
+        return {x:p[0],title:'stock at $'+p[0].toFixed(1),rows:[
+          {l:'at expiry',v:fSUSD(p[1],0),sw:'var(--ink2)'},
+          {l:'if it happened today',v:fSUSD(nearest(nowP,xv)[1],0),sw:'var(--accent)'},
+        ]};}
+    });
+    document.getElementById('st-legend').innerHTML=
+      `<span><span class="sw" style="background:var(--ink2)"></span>P&amp;L at expiry</span>
+       <span><span class="sw" style="background:var(--accent);height:0;border-top:3px dashed var(--accent)"></span>P&amp;L today (T+0)</span>
+       <span><span class="sw" style="background:color-mix(in srgb,var(--good) 30%,transparent);height:10px"></span>profit zone</span>
+       <span><span class="sw" style="background:color-mix(in srgb,var(--bad) 30%,transparent);height:10px"></span>loss zone</span>`;
+  }
+  for(const k in els) els[k].addEventListener('input',render);
+  render();
+})();
+
+/* ================= CH4: IV crush ================= */
+(function(){
+  const S=100,DTE=7;
+  const els={pre:document.getElementById('iv-pre'),post:document.getElementById('iv-post')};
+  const ch=chart('iv-chart');
+  const straddle=(s,T,iv)=>bs(s,100,T,iv,'call').price+bs(s,100,T,iv,'put').price;
+  function render(){
+    const pre=+els.pre.value/100, post=+els.post.value/100;
+    document.getElementById('iv-pre-out').textContent=Math.round(pre*100)+'%';
+    document.getElementById('iv-post-out').textContent=Math.round(post*100)+'%';
+    const T0=DTE/365, T1=(DTE-1)/365;
+    const cost=straddle(S,T0,pre);
+    const implied=cost/S;
+    const crush=[],same=[];
+    for(let m=-12;m<=12.001;m+=0.25){
+      const s=S*(1+m/100);
+      crush.push([m,(straddle(s,T1,post)-cost)/cost*100]);
+      same.push([m,(straddle(s,T1,pre)-cost)/cost*100]);
+    }
+    /* breakeven move with crush (bisect on positive side) */
+    let be=NaN;
+    {let lo=0,hi=30;
+     const f=m=>straddle(S*(1+m/100),T1,post)-cost;
+     if(f(hi)>0){for(let i=0;i<60;i++){const mid=(lo+hi)/2;(f(mid)>0?hi=mid:lo=mid)}be=(lo+hi)/2}}
+    tiles('iv-tiles',[
+      {l:'straddle cost',v:fUSD(cost*100,0),s:'per 1-lot, at '+Math.round(pre*100)+'% IV'},
+      {l:'implied move',v:'±'+fPct(implied,1),s:'what you are paying for'},
+      {l:'move needed after crush',v:isNaN(be)?'—':'±'+be.toFixed(1)+'%',cls:'down',s:'to just break even next day'},
+      {l:'stock moves +4%',v:fSPct((straddle(S*1.04,T1,post)-cost)/cost,0),cls:(straddle(S*1.04,T1,post)-cost)>=0?'up':'down',s:'your P&L, post-crush'},
+    ]);
+    const ymin=Math.min(crush[Math.floor(crush.length/2)][1],-80), ymax=Math.max(crush[0][1],crush[crush.length-1][1],same[0][1],60)*1.08;
+    ch.update({height:300,ml:56,zeroLine:true,
+      x:{domain:[-12,12],label:'stock move on earnings',fmt:v=>(v>0?'+':'')+v+'%'},
+      y:{domain:[Math.min(ymin,-100)*1.05,ymax],fmt:v=>(v>0?'+':'')+v.toFixed(0)+'%',label:'P&L, % of premium paid'},
+      refX:[{v:implied*100,label:'implied move'},{v:-implied*100}],
+      series:[
+        {pts:same,color:'var(--accent)',w:2,dash:'5 4'},
+        {pts:crush,color:'var(--cmp)',w:2.5},
+      ],
+      hover:xv=>{const p=nearest(crush,xv);
+        return {x:p[0],title:'stock '+(p[0]>=0?'+':'')+p[0].toFixed(1)+'% next morning',rows:[
+          {l:'IV crushes → '+Math.round(post*100)+'%',v:fSPct(p[1]/100,0),sw:'var(--cmp)'},
+          {l:'IV unchanged',v:fSPct(nearest(same,xv)[1]/100,0),sw:'var(--accent)'},
+        ]};}
+    });
+    document.getElementById('iv-legend').innerHTML=
+      `<span><span class="sw" style="background:var(--cmp)"></span>IV crushes to ${Math.round(post*100)}% (reality)</span>
+       <span><span class="sw" style="background:var(--accent);height:0;border-top:3px dashed var(--accent)"></span>IV unchanged (the fantasy)</span>`;
+  }
+  els.pre.addEventListener('input',render);els.post.addEventListener('input',render);
+  render();
+})();
+
+/* ================= CH5: Monte Carlo ================= */
+(function(){
+  const NPATH=800, SHOW=46;
+  const els={p:document.getElementById('mc-p'),w:document.getElementById('mc-w'),l:document.getElementById('mc-l'),
+             n:document.getElementById('mc-n'),f:document.getElementById('mc-f')};
+  const PROFILES=[
+    ['Disciplined spread trader',{p:40,w:150,l:55}],
+    ['0DTE lottery buyer',{p:24,w:300,l:100}],
+    ['Premium seller',{p:85,w:25,l:100}],
+  ];
+  const pWrap=document.getElementById('mc-profiles');
+  for(const [name,cfg] of PROFILES){
+    const b=document.createElement('button');b.textContent=name;
+    b.setAttribute('aria-pressed',name==='Disciplined spread trader'?'true':'false');
+    b.onclick=()=>{els.p.value=cfg.p;els.w.value=cfg.w;els.l.value=cfg.l;
+      pWrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+    pWrap.appendChild(b);
+  }
+  const custom=()=>pWrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  const fan=chart('mc-fan'), cmp=chart('mc-cmp'), hist=chart('mc-hist');
+  const LEVELS=[0.01,0.05,0.10,0.25], ORD=['var(--ord1)','var(--ord2)','var(--ord3)','var(--ord4)'];
+  const q=(sorted,p)=>sorted[Math.min(sorted.length-1,Math.max(0,Math.round(p*(sorted.length-1))))];
+  function simulate(pWin,W,L,f,nT,wins){
+    /* wins: Uint8Array NPATH×nT of pre-drawn outcomes (common random numbers) */
+    const term=new Float64Array(NPATH), steps=[];
+    for(let t=0;t<=nT;t++)steps.push(new Float64Array(NPATH));
+    let nHalf=0,nTwo=0,nLoss=0;
+    const paths=[];
+    for(let i=0;i<NPATH;i++){
+      let eq=1,half=false;
+      steps[0][i]=1;
+      const keep=i<SHOW?[1]:null;
+      for(let t=0;t<nT;t++){
+        eq*= wins[i*nT+t]? (1+f*W) : (1-f*L);
+        if(eq<=0.5)half=true;
+        steps[t+1][i]=eq;
+        if(keep)keep.push(eq);
+      }
+      term[i]=eq;
+      if(keep)paths.push(keep);
+      if(half)nHalf++; if(eq>=2)nTwo++; if(eq<1)nLoss++;
+    }
+    const sortedTerm=Array.from(term).sort((a,b)=>a-b);
+    const med=[],p10=[],p90=[];
+    for(let t=0;t<=nT;t++){
+      const s=Array.from(steps[t]).sort((a,b)=>a-b);
+      med.push([t,q(s,0.5)]);p10.push(q(s,0.10));p90.push(q(s,0.90));
+    }
+    return {paths,med,p10,p90,sortedTerm,
+      pHalf:nHalf/NPATH,pTwo:nTwo/NPATH,pLoss:nLoss/NPATH,medTerm:q(sortedTerm,0.5)};
+  }
+  let raf=0;
+  function render(){
+    const pWin=+els.p.value/100, W=+els.w.value/100, L=+els.l.value/100, nT=+els.n.value, f=+els.f.value/100;
+    document.getElementById('mc-p-out').textContent=Math.round(pWin*100)+'%';
+    document.getElementById('mc-w-out').textContent='+'+Math.round(W*100)+'%';
+    document.getElementById('mc-l-out').textContent='−'+Math.round(L*100)+'%';
+    document.getElementById('mc-n-out').textContent=nT;
+    document.getElementById('mc-f-out').textContent=(f*100).toFixed(1).replace(/\.0$/,'')+'%';
+    const ev=pWin*W-(1-pWin)*L;
+    document.getElementById('mc-meta').textContent=`${NPATH} simulated accounts · EV ${(ev>=0?'+':'−')+Math.abs(ev*100).toFixed(1)}% of risk per trade`;
+    /* common random numbers across all sizes */
+    const rng=mulberry32(1337);
+    const wins=new Uint8Array(NPATH*nT);
+    for(let i=0;i<wins.length;i++)wins[i]=rng()<pWin?1:0;
+    const chosen=simulate(pWin,W,L,f,nT,wins);
+    const levels=LEVELS.map(lv=>({lv,r:simulate(pWin,W,L,lv,nT,wins)}));
+    tiles('mc-tiles',[
+      {l:'median outcome',v:fX(chosen.medTerm),cls:chosen.medTerm>=1?'up':'down',s:`after ${nT} trades at ${(f*100).toFixed(1).replace(/\.0$/,'')}% risk`},
+      {l:'halved en route',v:fPct(chosen.pHalf,1),cls:chosen.pHalf>0.2?'down':'',s:'hit −50% at any point'},
+      {l:'finished ≥2×',v:fPct(chosen.pTwo,1),s:'doubled or better'},
+      {l:'finished down',v:fPct(chosen.pLoss,1),s:'below starting equity'},
+    ]);
+    /* fan */
+    const band=chosen.med.map((m,t)=>[t,chosen.p10[t],chosen.p90[t]]);
+    let lo=Math.min(0.5,...chosen.p10), hiY=Math.max(2,...chosen.p90);
+    lo=Math.max(lo*0.8,0.002); hiY*=1.25;
+    fan.update({height:320,ml:58,mr:20,
+      x:{domain:[0,nT],label:'trade #'},
+      y:{domain:[lo,hiY],log:true,fmt:fX,label:'account equity, × start'},
+      series:[
+        {pts:band,band:true,color:'var(--accent)'},
+        ...chosen.paths.map(p=>({pts:p.map((v,t)=>[t,v]),color:'var(--accent)',w:1,opacity:0.16})),
+        {pts:chosen.med,color:'var(--accent)',w:3,label:'median'},
+      ],
+      hover:xv=>{const t=Math.max(0,Math.min(nT,Math.round(xv)));
+        return {x:t,title:'after '+t+' trades',rows:[
+          {l:'90th percentile',v:fX(chosen.p90[t])},
+          {l:'median',v:fX(chosen.med[t][1]),sw:'var(--accent)'},
+          {l:'10th percentile',v:fX(chosen.p10[t])},
+        ]};}
+    });
+    document.getElementById('mc-fan-cap').textContent=
+      `${SHOW} of ${NPATH} simulated accounts at your chosen ${(f*100).toFixed(1).replace(/\.0$/,'')}% risk per trade; the bold line is the median, the shaded band holds the middle 80%. The vertical axis is logarithmic — the spread you see is orders of magnitude.`;
+    /* comparison */
+    let cLo=Infinity,cHi=0;
+    for(const {r} of levels){for(const m of r.med){cLo=Math.min(cLo,m[1]);cHi=Math.max(cHi,m[1])}}
+    cmp.update({height:280,ml:58,mr:52,
+      x:{domain:[0,nT],label:'trade #'},
+      y:{domain:[Math.max(cLo*0.7,0.002),cHi*1.6],log:true,fmt:fX},
+      series:levels.map(({lv,r},i)=>({pts:r.med,color:ORD[i],w:2.2,label:Math.round(lv*100)+'%',directLabel:true})),
+      hover:xv=>{const t=Math.max(0,Math.min(nT,Math.round(xv)));
+        return {x:t,title:'median after '+t+' trades',
+          rows:levels.map(({lv,r},i)=>({l:Math.round(lv*100)+'% risk',v:fX(r.med[t][1]),sw:ORD[i]}))};}
+    });
+    /* histogram of chosen terminal */
+    const lt=chosen.sortedTerm.map(v=>Math.log10(Math.max(v,1e-4)));
+    const bMin=Math.floor(Math.min(...lt)*2)/2, bMax=Math.ceil(Math.max(...lt)*2)/2+0.001;
+    const NB=Math.max(Math.round((bMax-bMin)/0.25),8), bw=(bMax-bMin)/NB;
+    const bins=new Array(NB).fill(0);
+    for(const v of lt)bins[Math.min(NB-1,Math.floor((v-bMin)/bw))]++;
+    const bpts=bins.map((c,i)=>[bMin+(i+0.5)*bw,c/NPATH*100]);
+    const decT=[];for(let e=Math.ceil(bMin);e<=Math.floor(bMax);e++)decT.push(e);
+    hist.update({height:280,ml:44,
+      x:{domain:[bMin,bMax],ticks:decT,fmt:v=>fX(Math.pow(10,v)),label:'final equity'},
+      y:{domain:[0,Math.max(...bpts.map(p=>p[1]))*1.15||1],fmt:v=>v.toFixed(0)+'%'},
+      series:[{pts:bpts,type:'bars',color:'color-mix(in srgb, var(--accent) 75%, transparent)'}],
+      refX:[{v:0,label:'break-even'}],
+      hover:xv=>{const p=nearest(bpts,xv);
+        return {x:p[0],title:fX(Math.pow(10,p[0]-bw/2))+' – '+fX(Math.pow(10,p[0]+bw/2)),
+          rows:[{l:'share of accounts',v:p[1].toFixed(1)+'%',sw:'var(--accent)'}]};}
+    });
+    /* table */
+    document.getElementById('mc-table').innerHTML=
+      '<tr><th>risk / trade</th><th>median outcome</th><th>halved en route</th><th>finished ≥2×</th><th>finished down</th></tr>'+
+      levels.map(({lv,r})=>`<tr><td>${Math.round(lv*100)}%</td><td class="${r.medTerm>=1?'up':'down'}">${fX(r.medTerm)}</td><td>${fPct(r.pHalf,1)}</td><td>${fPct(r.pTwo,1)}</td><td>${fPct(r.pLoss,1)}</td></tr>`).join('');
+  }
+  function queue(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+  for(const k of ['p','w','l','n'])els[k].addEventListener('input',()=>{custom();queue()});
+  els.f.addEventListener('input',queue);
+  render();
+})();
+</script>
